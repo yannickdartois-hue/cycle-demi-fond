@@ -565,10 +565,11 @@ const TABS={
 ['g100','g200','g250','g300','g400','g500'].forEach(k=>{const d=TABS[k].gen;TABS[k].t='Temps sur '+d+' m selon le % de VMA';TABS[k].cols=[0.7,0.8,0.85,0.9,0.95,1,1.05,1.1,1.15,1.2,1.3].map(p=>({h:Math.round(p*100)+' %',f:v=>fT(tSec(d,v*p))}))});
 const SPEEDS=[];for(let v=6;v<=20.001;v+=0.5)SPEEDS.push(Math.round(v*10)/10);
 
-/* ---------- Référentiel du lycée Pompidou (CA1 demi-fond, version 2026) ---------- */
+/* ---------- Référentiel du lycée Pompidou (CA1 demi-fond, protocole version 6, session 2026) ----------
+   26/12/2026 : même barème et même calcul que l'outil CCF v3.00 et que les applis élève et prof. */
 const BAR={
- notes:[0.3,0.6,1,1.3,1.6,2,2.3,2.6,3,3.3,3.6,4,4.3,4.6,5,5.3,5.6,6,6.3,6.6,7,7.3,7.6,8],
- F500:['3’30','3’16','3’13','2’54','2’51','2’44','2’39','2’34','2’30','2’27','2’23','2’20','2’15','2’12','2’09','2’07','2’05','2’02','2’00','1’58','1’55','1’53','1’51','1’50'],
+ notes:[0.25,0.5,0.75,1,1.25,1.5,1.75,2,2.25,2.5,2.75,3,3.25,3.5,3.75,4,4.25,4.5,4.75,5,5.25,5.5,5.75,6],
+ F500:['3’30','3’16','3’08','2’59','2’51','2’44','2’39','2’34','2’30','2’27','2’23','2’20','2’15','2’12','2’09','2’07','2’05','2’02','2’00','1’58','1’55','1’53','1’51','1’50'],
  G500:['2’40','2’36','2’32','2’28','2’24','2’20','2’16','2’12','2’08','2’02','1’58','1’52','1’48','1’44','1’41','1’38','1’36','1’34','1’32','1’30','1’28','1’26','1’25','1’23'],
  F130:[243,250,258,265,273,280,288,295,303,310,318,325,332,340,347,355,362,370,377,385,392,400,407,415],
  G130:[315,325,335,345,355,365,375,385,395,405,415,425,435,445,455,465,475,485,495,505,515,525,535,545]
@@ -576,7 +577,10 @@ const BAR={
 function secOf(s){const m=/^(\d+)\s*[’'′:h]\s*(\d{1,2})?/.exec(String(s).trim());if(m)return (+m[1])*60+(+(m[2]||0));const n=parseFloat(String(s).replace(',','.'));return isNaN(n)?null:n}
 function note500(sexe,sec){const L=BAR[sexe+'500'].map(secOf);let n=0;L.forEach((t,i)=>{if(sec!=null&&sec<=t)n=BAR.notes[i]});return n}
 function note130(sexe,m){const L=BAR[sexe+'130'];let n=0;L.forEach((d,i)=>{if(m!=null&&m>=d)n=BAR.notes[i]});return n}
-function zonePts(ecart){if(ecart==null||isNaN(ecart))return null;if(Math.abs(ecart)<=5)return [4,'Zone 4'];if(ecart>5&&ecart<=15)return [3,'Zone 3'];if(ecart<-5&&ecart>=-15)return [2,'Zone 2'];if(ecart>15)return [1,'Zone 1 (trop loin)'];return [0.5,'Zone 1 (trop court)']}
+/* Indice technique /6 : arrivée du 1’30 (/3) + temps projets des 500 m (/3, écart moyen des deux) ; une limite pile compte dans la tranche du dessus */
+function zonePts(ecart){if(ecart==null||isNaN(ecart))return null;if(Math.abs(ecart)<=5)return [3,'Zone 4'];if(ecart>5&&ecart<=15)return [2.25,'Zone 3'];if(ecart<-5&&ecart>=-15)return [1.5,'Zone 2'];if(ecart>15)return [0.75,'Zone 1 (trop loin)'];return [0.5,'Zone 1 (trop court)']}
+function tempsPts(s){return s==null?null:s<=2?3:s<=4?2.25:s<=6?1.5:s<=10?0.75:0}
+const quart=x=>Math.round(x*4)/4;
 
 /* ---------- Textes communs ---------- */
 const BIN='35 élèves : 17 binômes coureur / coach et 1 trio (le 3e élève chronomètre et juge). La vague A court pendant que la vague B coache, puis on inverse : la course de l’autre vague sert de récupération.';
@@ -636,16 +640,17 @@ Object.assign(TABS,{
 });
 
 /* ---------- Seconde : épreuve 3’ + 1’30 ---------- */
+/* 26/12/2026 : même barème que les applis élève et prof (recalé en novembre 2026), cette page gardait encore l'ancien */
 const BAR2={notes:[0.5,1,1.5,2,2.5,3,3.5,4],
- F3:[440,480,510,550,590,630,660,700],G3:[540,590,630,680,720,760,810,850],
- F130:[258,280,303,325,347,370,392,415],G130:[335,365,395,425,455,485,515,545]};
+ F3:[400,440,470,510,550,590,620,660],G3:[540,590,630,680,720,760,810,850],
+ F130:[225,250,270,290,315,335,355,375],G130:[330,355,380,395,415,430,460,490]};
 function noteS(arr,m){let n=0;BAR2[arr].forEach((d,i)=>{if(m!=null&&m>=d)n=BAR2.notes[i]});return n}
 function zoneS(ecart){if(ecart==null||isNaN(ecart))return null;if(Math.abs(ecart)<=5)return [3,'Zone 4'];if(ecart>5&&ecart<=15)return [2,'Zone 3'];if(ecart<-5&&ecart>=-15)return [1,'Zone 2'];return [0,'Zone 1']}
 Object.assign(SCH,{
  s3min:{alt:'Le 3’ au plot',plots:'all',
   runners:[{s:4,l:'A'},{s:60,l:'B',team:'n',off:-7}],runs:[{a:6,b:194}],cones:[{s:120,t:'mi-course (1’30)',cls:'g',toff:-6.5}],
   texts:[{x:PIN.x,y:PIN.y+8,t:'3’ : grands plots jaunes franchis = km/h',cls:'w'},{x:PIN.x,y:PIN.y+26,t:'distance = tours × 200 m + plot d’arrêt',cls:'w'}],
-  cap:'Départ de la ligne, tous ensemble. Le coach compte les tours ; au top de 1’30 il note où passe son coureur, tours + plot (mi-course) ; au sifflet de 3’ il relève le plot plat d’arrêt. Régularité : la 2e moitié au moins aussi longue que la 1re, à 10 m près.'},
+  cap:'Départ de la ligne, tous ensemble. Le coach compte les tours ; au top de 1’30 il note où passe son coureur, tours + plot (mi-course) ; au sifflet de 3’ il relève le plot plat d’arrêt. Régularité : la 2e moitié au moins aussi longue que la 1re, à 5 m près.'},
  epreuve2:{alt:'L’épreuve de Seconde : 3’ puis 1’30',plots:'all',zones:true,finishLab:false,
   cones:[{s:startS(340),t:'plot du 1’30 (projet 340 m)',cls:'g',toff:-6.5}],
   runners:[{s:4,l:'A'},{s:startS(340),l:'A',off:3.8},{s:150,l:'B',team:'n',off:-6}],
@@ -753,8 +758,8 @@ function renderPiste(){
   <div class="tablewrap"><table><thead><tr><th>Distance</th><th>Départ</th><th>Passage à mi-course</th></tr></thead><tbody>
    <tr><td>100 m</td><td>100 m après la ligne (en face)</td><td>–</td></tr><tr><td>200 m</td><td>sur la ligne</td><td>100 m (en face)</td></tr><tr><td>250 m</td><td>150 m après la ligne</td><td>125 m : 75 m après la ligne</td></tr><tr><td>300 m</td><td>100 m après la ligne (en face)</td><td>150 m : 50 m après la ligne</td></tr><tr><td>400 m</td><td>sur la ligne</td><td>200 m : sur la ligne</td></tr><tr><td>500 m</td><td>100 m après la ligne (en face)</td><td>250 m : 150 m après la ligne (plot bleu)</td></tr><tr><td>1’30 avec projet</td><td>à la distance projet avant la ligne</td><td>45’’ : la moitié du projet</td></tr>
   </tbody></table></div>
-  <figure class="evalfig" style="max-width:720px;margin-top:18px"><div class="schema">${piste(SCH.projet)}</div><figcaption>${SCH.projet.cap}</figcaption></figure>
-  <div class="zonebar"><div style="flex:2;background:#e5484d">Z1 · 0,5</div><div style="flex:2;background:#f2c200">Z2 · 2</div><div style="flex:2;background:#16a34a;color:#fff">Z4 · 4</div><div style="flex:2;background:#8fd16a">Z3 · 3</div><div style="flex:2;background:#e5484d">Z1 · 1</div></div>
+  <figure class="evalfig" style="max-width:720px;margin-top:18px"><div class="schema">${piste(SCH.projet)}</div><figcaption>${(state.c==='t'?SCH.projet:SCH.projetS).cap}</figcaption></figure>
+  ${(p=>`<div class="zonebar"><div style="flex:2;background:#e5484d">Z1 · ${p[0]}</div><div style="flex:2;background:#f2c200">Z2 · ${p[1]}</div><div style="flex:2;background:#16a34a;color:#fff">Z4 · ${p[2]}</div><div style="flex:2;background:#8fd16a">Z3 · ${p[3]}</div><div style="flex:2;background:#e5484d">Z1 · ${p[4]}</div></div>`)(state.c==='t'?['0,5','1,5','3','2,25','0,75']:['0','1','3','2','0'])}
   <div class="zl"><span>au-delà de −15 m</span><span>−15 à −5</span><span>±5 m</span><span>+5 à +15</span><span>au-delà de +15 m</span></div>
   <div class="note"><b>Installation pour 35 élèves.</b> Prévoir 20 plots plats (tous les 10 m), 4 grands plots jaunes (0, 50, 100, 150 m), 10 coupelles orange (tous les 20 m, T4) ; aucun repère de 25 m n’est nécessaire ; 1 plot bleu (passage 250 m, Terminale), 4 plots de zone, 1 plot par élève pour le 1’30, 17 chronomètres (téléphones en mode avion acceptés), un sifflet.</div></div>`;
 }
@@ -897,24 +902,34 @@ function renderDiff(){
   </div></div>`;
 }
 
-/* ===== Évaluation ===== */
-const EVS={sexe:'F',c1:'',c2:'',c3:'',pj:'',a2:4,a3:4,d2:3,d3:3};try{Object.assign(EVS,JSON.parse(localStorage.getItem('df2-ev')||'{}'))}catch(e){}
-function evSet(k,v){EVS[k]=v;try{localStorage.setItem('df2-ev',JSON.stringify(EVS))}catch(e){}if(k==='a2'||k==='a3'){if(k==='a2')EVS.a3=8-v;else EVS.a2=8-v;try{localStorage.setItem('df2-ev',JSON.stringify(EVS))}catch(e){}const y=window.scrollY;show('evalf',false);window.scrollTo(0,y);return}evPaint()}
+/* ===== Évaluation de Terminale : protocole v6 (AFL1 = performance /6 + indice technique /6) ===== */
+/* DEGP : points possibles par degré selon le poids de l’AFL (cas 2, 4 et 6 points du protocole), comme dans l’outil CCF */
+const DEGP={2:[[0.5],[1],[1.5],[2]],4:[[0,0.5,1],[1.5,2],[2.5,3],[3.5,4]],6:[[0,0.5,1],[1.5,2,2.5,3],[3.5,4,4.5],[5,5.5,6]]};
+const EVS={sexe:'F',pv1:'',c1:'',pv2:'',c2:'',c3:'',pj:'',a2:4,a3:4};try{Object.assign(EVS,JSON.parse(localStorage.getItem('df2-ev')||'{}'))}catch(e){}
+/* saisie gardée d’avant le 26/12/2026 (un degré, pas une note), ou note impossible pour ce poids : on prend le haut du degré */
+[['n2','a2','d2'],['n3','a3','d3']].forEach(([n,a,d])=>{if(!DEGP[EVS[a]])EVS[a]=4;const L=DEGP[EVS[a]];if(!L.flat().includes(EVS[n]))EVS[n]=(L[EVS[d]-1]||L[2]).slice(-1)[0]});
+function evGarde(){try{localStorage.setItem('df2-ev',JSON.stringify(EVS))}catch(e){}}
+/* changer de répartition garde le degré : on prend le haut du même degré */
+function degDe(v,m){let d=0;DEGP[m].forEach((L,i)=>{if(v>=L[0])d=i});return d}
+function evSet(k,v){
+  if(k==='a2'||k==='a3'){const av={a2:EVS.a2,a3:EVS.a3};EVS[k]=v;EVS[k==='a2'?'a3':'a2']=8-v;
+    [['n2','a2'],['n3','a3']].forEach(([n,a])=>{if(EVS[a]!==av[a])EVS[n]=DEGP[EVS[a]][degDe(EVS[n],av[a])].slice(-1)[0]});
+    evGarde();const y=window.scrollY;show('evalf',false);window.scrollTo(0,y);return}
+  EVS[k]=v;evGarde();evPaint()}
 function evCompute(){
-  const s1=secOf(EVS.c1),s2=secOf(EVS.c2),d=parseFloat(EVS.c3),p=parseFloat(EVS.pj);
-  const n1=s1?note500(EVS.sexe,s1):null,n2=s2?note500(EVS.sexe,s2):null,n3=isNaN(d)?null:note130(EVS.sexe,d);
-  const perf=[n1,n2,n3].every(x=>x!=null)?Math.round((n1+n2+n3)/3*10)/10:null;
-  const z=(!isNaN(d)&&!isNaN(p))?zonePts(d-p):null;
-  const mid=[0.125,0.375,0.625,0.875][EVS.d2-1],mid3=[0.125,0.375,0.625,0.875][EVS.d3-1];
-  const a2=Math.round(EVS.a2*mid*10)/10,a3=Math.round(EVS.a3*mid3*10)/10;
-  const tot=perf!=null&&z?Math.round((perf+z[0]+a2+a3)*10)/10:null;
-  return {n1,n2,n3,perf,z,a2,a3,tot};
+  const s=[EVS.c1,EVS.c2].map(x=>secOf(x)||null),p=[EVS.pv1,EVS.pv2].map(x=>secOf(x)||null),d=parseFloat(EVS.c3),pj=parseFloat(EVS.pj);
+  const [n1,n2]=s.map(x=>x==null?null:note500(EVS.sexe,x)),n3=isNaN(d)?null:note130(EVS.sexe,d);
+  const perf=[n1,n2,n3].every(x=>x!=null)?quart(((n1+n2)/2+n3)/2):null;
+  const z=(!isNaN(d)&&!isNaN(pj))?zonePts(d-pj):null;
+  const ec=s.concat(p).every(x=>x!=null)?(Math.abs(s[0]-p[0])+Math.abs(s[1]-p[1]))/2:null,m2=tempsPts(ec);
+  const ind=z&&m2!=null?z[0]+m2:null,afl1=perf!=null&&ind!=null?perf+ind:null;
+  return {n1,n2,n3,perf,z,ec,m2,ind,afl1,tot:afl1!=null?afl1+EVS.n2+EVS.n3:null};
 }
-function evPaint(){const o=document.getElementById('evout');if(!o)return;const r=evCompute();const f=x=>x==null?'–':String(x).replace('.',',');
-  o.innerHTML=`<div class="evres"><div><b>${f(r.n1)}</b><span>C1 · 500 m (/8)</span></div><div><b>${f(r.n2)}</b><span>C2 · 500 m (/8)</span></div><div><b>${f(r.n3)}</b><span>C3 · 1’30 (/8)</span></div><div><b>${f(r.perf)}</b><span>Performance /8 (moyenne)</span></div><div><b>${r.z?f(r.z[0]):'–'}</b><span>Efficacité /4 ${r.z?'· '+r.z[1]:''}</span></div><div><b>${f(r.a2)}</b><span>AFL2 /${EVS.a2} · degré ${EVS.d2}</span></div><div><b>${f(r.a3)}</b><span>AFL3 /${EVS.a3} · degré ${EVS.d3}</span></div><div><b>${f(r.tot)}</b><span>Total /20 (formatif)</span></div></div>`;}
+function evPaint(){const o=document.getElementById('evout');if(!o)return;const r=evCompute();const f=x=>x==null?'–':String(x).replace('.',',');const c=(v,l)=>`<div><b>${v}</b><span>${l}</span></div>`;
+  o.innerHTML=`<div class="evres">${c(f(r.n1),'C1 · 500 m (/6)')}${c(f(r.n2),'C2 · 500 m (/6)')}${c(f(r.n3),'C3 · 1’30 (/6)')}${c(f(r.perf),'Performance (/6)')}${c(r.z?f(r.z[0]):'–','Arrivée du 1’30 (/3)'+(r.z?' · '+r.z[1]:''))}${c(f(r.m2),'Temps projets (/3)'+(r.ec!=null?' · '+f(r.ec)+' s d’écart':''))}${c(f(r.ind),'Indice technique (/6)')}${c(f(r.afl1),'AFL1 (/12)')}${c(f(EVS.n2),'AFL2 (/'+EVS.a2+') · degré '+(degDe(EVS.n2,EVS.a2)+1))}${c(f(EVS.n3),'AFL3 (/'+EVS.a3+') · degré '+(degDe(EVS.n3,EVS.a3)+1))}${c(f(r.tot),'Total /20 (formatif)')}</div>`;}
 function barTable(){
   const N=BAR.notes;const row=(lab,arr)=>`<tr><td><b>${lab}</b></td>${arr.map(x=>`<td>${x}</td>`).join('')}</tr>`;
-  const half=(a,b)=>`<div class="vt-wrap"><table class="vt"><thead><tr><th>Note</th>${N.slice(a,b).map(n=>`<th>${String(n).replace('.',',')}</th>`).join('')}</tr></thead><tbody>${row('500 m filles',BAR.F500.slice(a,b))}${row('500 m garçons',BAR.G500.slice(a,b))}${row('1’30 filles',BAR.F130.slice(a,b).map(x=>x+' m'))}${row('1’30 garçons',BAR.G130.slice(a,b).map(x=>x+' m'))}</tbody></table></div>`;
+  const half=(a,b)=>`<div class="vt-wrap"><table class="vt"><thead><tr><th>Note /6</th>${N.slice(a,b).map(n=>`<th>${String(n).replace('.',',')}</th>`).join('')}</tr></thead><tbody>${row('500 m filles',BAR.F500.slice(a,b))}${row('500 m garçons',BAR.G500.slice(a,b))}${row('1’30 filles',BAR.F130.slice(a,b).map(x=>x+' m'))}${row('1’30 garçons',BAR.G130.slice(a,b).map(x=>x+' m'))}</tbody></table></div>`;
   return half(0,12)+half(12,24);
 }
 /* ===== Évaluation de Seconde : 3’ + 1’30 ===== */
@@ -924,7 +939,7 @@ function ev2Compute(){
   const d3=parseFloat(EV2.d3),mi=parseFloat(EV2.mi),d1=parseFloat(EV2.d130),pj=parseFloat(EV2.pj);
   const n3=isNaN(d3)?null:noteS(EV2.sexe+'3',d3),n1=isNaN(d1)?null:noteS(EV2.sexe+'130',d1);
   const z=(!isNaN(d1)&&!isNaN(pj))?zoneS(d1-pj):null;
-  const reg=(!isNaN(d3)&&!isNaN(mi))?((d3-mi)>=mi-10?1:0):null;
+  const reg=(!isNaN(d3)&&!isNaN(mi))?((d3-mi)>=mi-5?1:0):null;
   const a2=(+EV2.w)+(+EV2.pr),a3=+EV2.co;
   const parts=[n3,n1,z&&z[0],reg];const tot=parts.every(x=>x!=null)?Math.round((n3+n1+z[0]+reg+a2+a3)*10)/10:null;
   return {n3,n1,z,reg,a2,a3,tot};
@@ -948,11 +963,11 @@ function renderEvalS(){
    <label>Coach /4 ${sel('co',[[0,'0'],[1,'1'],[2,'2'],[3,'3'],[4,'4']])}</label></div>
   <div id="ev2out" class="noprint"></div>
   <h3 class="sec">Performance (/8) : 3’ /4 et 1’30 /4</h3>${bar2Table()}
-  <p class="vt-note">Une distance entre deux colonnes prend la note de la colonne atteinte. 1’30 : une colonne sur trois du barème du lycée, donc note de Seconde = note de bac ÷ 2. 3’ : de 8 à 14 km/h (filles) et de 10 à 17 km/h (garçons), repères à recaler après une première année.</p>
+  <p class="vt-note">Une distance entre deux colonnes prend la note de la colonne atteinte. Barème recalé en novembre 2026 : 1’30 entre les référentiels Bac Pro et CAP du lycée, moins 10 m ; 3’ de 8 à 13 km/h (filles) et de 11 à 17 km/h (garçons). C’est celui des applis élève et prof.</p>
   <h3 class="sec">Efficacité (/4)</h3>
   <div class="zonebar"><div style="flex:2;background:#e5484d">Z1 · 0</div><div style="flex:2;background:#f2c200">Z2 · 1</div><div style="flex:2;background:#16a34a;color:#fff">Z4 · 3</div><div style="flex:2;background:#8fd16a">Z3 · 2</div><div style="flex:2;background:#e5484d">Z1 · 0</div></div>
   <div class="zl"><span>plus de 15 m avant</span><span>5 à 15 m avant</span><span>à 5 m de la ligne</span><span>5 à 15 m après</span><span>plus de 15 m après</span></div>
-  <p class="vt-note">Zone d’arrivée du 1’30 sur 3. Régularité du 3’ sur 1 : la 2e moitié (distance totale − mi-course) au moins aussi longue que la 1re, à 10 m près.</p>
+  <p class="vt-note">Zone d’arrivée du 1’30 sur 3. Régularité du 3’ sur 1 : la 2e moitié (distance totale − mi-course) au moins aussi longue que la 1re, à 5 m près.</p>
   <h3 class="sec">AFL2 et AFL3</h3>
   <div class="tablewrap"><table class="grid4"><thead><tr><th></th><th>0 à 0,5</th><th>1</th><th>1,5</th><th>2</th></tr></thead><tbody>
    <tr><td>AFL2 · échauffement seul (/2)</td><td>Incomplet ou bâclé</td><td>Minimaliste, copie un camarade</td><td>Complet et progressif</td><td>Complet, progressif, adapté à ses sensations et à la course</td></tr>
@@ -969,32 +984,39 @@ function renderEvalS(){
 function renderEval(){
   if(state.c==='s')return renderEvalS();
   const sel=(k,opts)=>`<select onchange="evSet('${k}',${typeof opts[0][0]==='number'?'+this.value':'this.value'})">${opts.map(o=>`<option value="${o[0]}"${EVS[k]==o[0]?' selected':''}>${o[1]}</option>`).join('')}</select>`;
+  const selDeg=(k,m)=>`<select onchange="evSet('${k}',+this.value)">${DEGP[m].map((L,i)=>`<optgroup label="Degré ${i+1}">${L.map(x=>`<option value="${x}"${EVS[k]===x?' selected':''}>${String(x).replace('.',',')}</option>`).join('')}</optgroup>`).join('')}</select>`;
   const html=`<div class="panel"><span class="status st-eval">${state.c==='t'?'T9 · épreuve CCF':'S8 · évaluation formative'}</span>
-  <div class="teq-top"><div><h2>Évaluation : barème et calcul</h2><p class="lead">Référentiel CA1 demi-fond du lycée Pompidou (version 2026). AFL1 /12 : performance /8 = moyenne des notes des 3 courses ; efficacité /4 = zone d’arrivée du 1’30. AFL2 et AFL3 : 8 points répartis 6/2, 4/4 ou 2/6, au choix de l’élève.</p></div>
+  <div class="teq-top"><div><h2>Évaluation : barème et calcul</h2><p class="lead">Protocole CA1 demi-fond du lycée Pompidou (version 6, session 2026). AFL1 /12 : performance /6 = moyenne des deux 500 m, puis moyenne avec le 1’30 ; indice technique /6 = arrivée du 1’30 (/3) + écart entre temps projet et temps couru des 500 m (/3). AFL2 et AFL3 : 8 points répartis 6/2, 4/4 ou 2/6, au choix de l’élève.</p></div>
   <div class="teq-btns noprint"><button type="button" class="tb pri" onclick="printOnly('evalf')">Imprimer barème et feuille</button></div></div>
   <div class="calc noprint"><label>Sexe ${sel('sexe',[['F','Fille'],['G','Garçon']])}</label>
+   <label>C1 · temps projet<input type="text" value="${esc(EVS.pv1)}" placeholder="ex. 2’18" oninput="evSet('pv1',this.value)"></label>
    <label>C1 · 500 m<input type="text" value="${esc(EVS.c1)}" placeholder="ex. 2’20" oninput="evSet('c1',this.value)"></label>
+   <label>C2 · temps projet<input type="text" value="${esc(EVS.pv2)}" placeholder="ex. 2’05" oninput="evSet('pv2',this.value)"></label>
    <label>C2 · 500 m<input type="text" value="${esc(EVS.c2)}" placeholder="ex. 2’02" oninput="evSet('c2',this.value)"></label>
+   <label>C3 · projet (m)<input type="number" value="${esc(EVS.pj)}" placeholder="ex. 345" oninput="evSet('pj',this.value)"></label>
    <label>C3 · 1’30 (m)<input type="number" value="${esc(EVS.c3)}" placeholder="ex. 347" oninput="evSet('c3',this.value)"></label>
-   <label>Projet 1’30 (m)<input type="number" value="${esc(EVS.pj)}" placeholder="ex. 345" oninput="evSet('pj',this.value)"></label>
-   <label>AFL2 sur ${sel('a2',[[2,'2'],[4,'4'],[6,'6']])}</label><label>degré ${sel('d2',[[1,'1'],[2,'2'],[3,'3'],[4,'4']])}</label>
-   <label>AFL3 sur ${sel('a3',[[6,'6'],[4,'4'],[2,'2']])}</label><label>degré ${sel('d3',[[1,'1'],[2,'2'],[3,'3'],[4,'4']])}</label></div>
+   <label>AFL2 sur ${sel('a2',[[2,'2'],[4,'4'],[6,'6']])}</label><label>note ${selDeg('n2',EVS.a2)}</label>
+   <label>AFL3 sur ${sel('a3',[[6,'6'],[4,'4'],[2,'2']])}</label><label>note ${selDeg('n3',EVS.a3)}</label></div>
   <div id="evout" class="noprint"></div>
-  <p class="small muted noprint">Contrôle avec l’exemple du référentiel : fille, 2’20, 2’02, 347 m → 5/8. AFL2 et AFL3 : milieu du degré choisi.</p>
-  <h3 class="sec">Barème de performance (/8)</h3>${barTable()}
-  <p class="vt-note">Une performance entre deux colonnes prend la note de la colonne atteinte (2’21 chez une fille = 3,6). Ce barème est celui de Terminale : en Seconde, il sert de repère, pas de note certificative.${state.c==='t'?' En Terminale, la répartition AFL2 / AFL3 est choisie par l’élève avant l’épreuve.':''}</p>
-  <h3 class="sec">Efficacité du projet sur 1’30 (/4)</h3>
-  <div class="zonebar"><div style="flex:2;background:#e5484d">Z1 · 0,5 pt</div><div style="flex:2;background:#f2c200">Z2 · 2 pts</div><div style="flex:2;background:#16a34a;color:#fff">Z4 · 4 pts</div><div style="flex:2;background:#8fd16a">Z3 · 3 pts</div><div style="flex:2;background:#e5484d">Z1 bis · 1 pt</div></div>
+  <p class="small muted noprint">Contrôle : fille, 2’20, 2’02, 347 m → performance 3,75 sur 6. Il manque un temps projet : pas de total.</p>
+  <h3 class="sec">Barème de performance (/6, le même pour les 3 courses)</h3>${barTable()}
+  <p class="vt-note">Une performance entre deux colonnes prend la note de la colonne atteinte (2’21 chez une fille = 2,75). La performance est arrondie au quart de point. Ce barème est celui de Terminale : en Seconde, il sert de repère, pas de note certificative.${state.c==='t'?' En Terminale, la répartition AFL2 / AFL3 est choisie par l’élève avant l’épreuve.':''}</p>
+  <h3 class="sec">Indice technique (/6) : arrivée du 1’30 (/3)</h3>
+  <div class="zonebar"><div style="flex:2;background:#e5484d">Z1 · 0,5 pt</div><div style="flex:2;background:#f2c200">Z2 · 1,5 pt</div><div style="flex:2;background:#16a34a;color:#fff">Z4 · 3 pts</div><div style="flex:2;background:#8fd16a">Z3 · 2,25 pts</div><div style="flex:2;background:#e5484d">Z1 bis · 0,75 pt</div></div>
   <div class="zl"><span>plus de 15 m avant</span><span>5 à 15 m avant</span><span>à 5 m de la ligne</span><span>5 à 15 m après</span><span>plus de 15 m après</span></div>
+  <h3 class="sec">Indice technique (/6) : temps projets des 500 m (/3)</h3>
+  <div class="tablewrap"><table class="grid4"><thead><tr><th>Écart moyen</th><th>plus de 10 s</th><th>6 à 10 s</th><th>4 à 6 s</th><th>2 à 4 s</th><th>2 s ou moins</th></tr></thead><tbody><tr><td>Points</td><td>0</td><td>0,75</td><td>1,5</td><td>2,25</td><td>3</td></tr></tbody></table></div>
+  <p class="vt-note">Écart entre temps projet et temps couru, en moyenne sur les deux 500 m. Trop vite ou trop lent, c’est pareil. Une valeur pile sur une limite compte dans la tranche la plus haute. Le temps projet s’écrit avant chaque 500 m.</p>
   <h3 class="sec">AFL2 et AFL3 (degrés du référentiel)</h3>
   <div class="tablewrap"><table class="grid4"><thead><tr><th></th><th>Degré 1</th><th>Degré 2</th><th>Degré 3</th><th>Degré 4</th></tr></thead><tbody>
    <tr><td>AFL2 · carnet</td><td>Très incomplet ou absent ; performances stables sur ¼ des tentatives</td><td>Incomplet ; stables sur ⅓</td><td>Complet ; stables sur ⅔</td><td>Rempli avec exactitude ; stables sur ¾</td></tr>
    <tr><td>AFL2 · savoir s’entraîner</td><td>Préparation et récupération aléatoires, projet méconnu</td><td>Préparation stéréotypée, projet identique au camarade</td><td>Préparation et récupération adaptées, projet prévu et construit</td><td>Adaptées à sa forme du moment, projet anticipé et réalisé</td></tr>
    <tr><td>AFL3 · coach</td><td>Peu attentif, aucune interaction</td><td>Encourage, conseils simples</td><td>Conseils pertinents pour maintenir une allure</td><td>Conseils avisés à différents moments</td></tr>
    <tr><td>AFL3 · juge, chrono</td><td>Informations aléatoires</td><td>Partiellement transmises ou trop tard</td><td>Prélevées et transmises de façon pertinente</td><td>Sélectionnées et transmises au bon moment</td></tr>
+   ${[2,4,6].map(m=>`<tr><td><b>Points si l’AFL vaut ${m}</b></td>${DEGP[m].map(L=>`<td>${String(L[0]).replace('.',',')}${L.length>1?' à '+String(L[L.length-1]).replace('.',','):''}</td>`).join('')}</tr>`).join('')}
   </tbody></table></div>
   <h3 class="sec">Feuille de résultats (un coach par ligne)</h3>
-  <div class="tablewrap"><table class="teq-log"><thead><tr><th>Coureur</th><th>Coach</th><th>Projet C1</th><th>C1 (passage · final)</th><th>Projet C2</th><th>C2 (passage · final)</th><th>Projet 1’30</th><th>Zone · distance</th></tr></thead><tbody>${Array.from({length:18},()=>'<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>').join('')}</tbody></table></div>
+  <div class="tablewrap"><table class="teq-log"><thead><tr><th>Coureur</th><th>Coach</th><th>Projet C1</th><th>C1 (passage · final)</th><th>Projet C2</th><th>C2 (passage · final)</th><th>Projet 1’30</th><th>Écart à la ligne · distance</th></tr></thead><tbody>${Array.from({length:18},()=>'<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>').join('')}</tbody></table></div>
   </div>`;
   setTimeout(evPaint,0);return html;
 }
@@ -1003,8 +1025,8 @@ function renderEval(){
 function renderCheck(){
   const R=[
    ['Épreuve de Seconde (validée) : C1 3’ au plot, 10 min, C2 1’30 avec projet','S6 (épreuve blanche), S8','ok','Épreuve propre à la Seconde : elle prépare la C3 de Terminale (1’30) sans reprendre les 500 m.'],
-   ['AFL1 · performance 3’ (/4)','S1 (3’ rapide), S3, S4, S5 (2 × 3’), S6, S8','ok','Seuils de 8 à 14 km/h (filles) et 10 à 17 km/h (garçons) : à recaler après une première année.'],
-   ['AFL1 · performance 1’30 (/4)','S2 (1’30 mesuré), S3 à S7 (1’30 avec projet), S8','ok','Seuils = une colonne sur trois du barème du lycée : note de Seconde = note de bac ÷ 2.'],
+   ['AFL1 · performance 3’ (/4)','S1 (3’ rapide), S3, S4, S5 (2 × 3’), S6, S8','ok','Seuils de 8 à 13 km/h (filles) et de 11 à 17 km/h (garçons), recalés en novembre 2026.'],
+   ['AFL1 · performance 1’30 (/4)','S2 (1’30 mesuré), S3 à S7 (1’30 avec projet), S8','ok','Seuils recalés en novembre 2026 entre les référentiels Bac Pro et CAP du lycée, moins 10 m.'],
    ['AFL1 · efficacité : zone du 1’30 (/3) et régularité du 3’ (/1)','Zones en S3, S4, S5, S6, S7 ; mi-course du 3’ marquée en S3, S4, S5, S6','ok',''],
    ['10 min de récupération entre les courses','S6, S8 (S4 : 6 min, volontairement)','ok',''],
    ['AFL2 · échauffement seul (/2)','Guidé S1-S2, semi-guidé S3-S4, avec fiche S5-S6, seul S7-S8 (observé)','ok',''],
@@ -1016,9 +1038,10 @@ function renderCheck(){
    ['Autoévaluation sur les degrés (page « Je me situe »)','S6 et S8','ok','']
   ];
   if(state.c==='t'){R.length=0;R.push(
-   ['AFL1 · performance 500 m (/8, C1 et C2)','T1 (référence), T3 (500 m à 90 %), T4 (500 m à 110 %), T5 (300 m + 200 m : le 2e 500), T6 (résistance et deux 500 m), T7 (épreuve blanche), T9','ok',''],
-   ['AFL1 · performance 1’30 (/8, C3)','T1 (1’30 estimé), T3 (36’’ à 120 %), T5 (1’30 avec projet), T7, T9','ok',''],
-   ['AFL1 · efficacité : zone du 1’30 (/4)','T5, T7, T9 : zones matérialisées','warn','Deux 1’30 avec projet avant l’épreuve (T5, T7), plus le 1’30 estimé de T1 : c’est peu si un élève n’a pas fait le cycle de Seconde.'],
+   ['AFL1 · performance 500 m (/6, C1 et C2)','T1 (référence), T3 (500 m à 90 %), T4 (500 m à 112 %), T5 (300 m + 200 m : le 2e 500), T6 (résistance et deux 500 m), T7 (épreuve blanche), T9','ok',''],
+   ['AFL1 · performance 1’30 (/6, C3)','T1 (1’30 estimé), T3 (36’’ à 120 %), T6 (1’30 avec projet), T7, T9','ok',''],
+   ['AFL1 · indice technique : arrivée du 1’30 (/3)','T6, T7, T9 : zones matérialisées','warn','Deux 1’30 avec projet avant l’épreuve (T6, T7), plus le 1’30 estimé de T1 : c’est peu si un élève n’a pas fait le cycle de Seconde.'],
+   ['AFL1 · indice technique : temps projets des 500 m (/3)','T1 (500 m de référence), T6 (deux 500 m), T7, T9 (temps écrit avant chaque course)','ok','À 2 s près, comme un projet tenu en séance.'],
    ['10 min de récupération entre les courses','T6 (deux 500 m), T7 (épreuve blanche), T9','ok','Deux répétitions avant l’épreuve.'],
    ['Passage au 250 m donné par le binôme','T1, T3, T4, T6, T7, T9','ok',''],
    ['AFL2 · carnet et performances stables','Toutes les séances : prévu et réalisé sur chaque course (carnet de Terminale 2025)','ok',''],
@@ -1068,7 +1091,7 @@ function exCard(e,d,full){
 function statusChip(s){return {done:'<span class="status st-done">Faite</span>',today:'<span class="status st-today">Aujourd’hui</span>',next:'<span class="status st-next">À venir</span>',eval:'<span class="status st-eval">Évaluation</span>'}[s]}
 function sessTable(s){
   if(s.tab==='evs')return `<div class="tabs-sess"><h3 class="sec" style="margin-top:0">Tableau de la séance · barème de Seconde</h3>${bar2Table()}<p class="vt-note">Performance /8 = 3’ /4 + 1’30 /4. Efficacité /4 : zone du 1’30 /3, régularité du 3’ /1. Calcul automatique dans l’outil « Évaluation ».</p>${vtable('cour')}</div>`;
-  if(s.tab==='eval')return `<div class="tabs-sess"><h3 class="sec" style="margin-top:0">Tableau de la séance · barème du lycée</h3>${barTable()}<p class="vt-note">Performance /8 = moyenne des notes de C1, C2 et C3. Efficacité /4 : zone d’arrivée du 1’30. Calcul automatique dans l’outil « Évaluation ».</p></div>`;
+  if(s.tab==='eval')return `<div class="tabs-sess"><h3 class="sec" style="margin-top:0">Tableau de la séance · barème du lycée</h3>${barTable()}<p class="vt-note">Performance /6 = moyenne des notes de C1 et C2, puis moyenne avec la note du C3. Indice technique /6 : arrivée du 1’30 (/3) et écart entre temps projet et temps couru des 500 m (/3). Calcul automatique dans l’outil « Évaluation ».</p></div>`;
   return `<div class="tabs-sess">${vtable(s.tab)}</div>`;
 }
 function renderSession(s){
@@ -1082,7 +1105,7 @@ function renderSession(s){
     return exCard(s.ex[key],d,full);
   }).join('');
   if(!full) return head+`<div class="legend-once">${LEGEND}</div>`+blocks+sessTable(s)+`<p class="small muted tv-help noprint">Cibles d’un élève : <a href="#" data-go="calc">Ma calculette</a> · <a href="#" data-go="tables">Tous les tableaux</a> · <a href="#" onclick="event.preventDefault();setView('prep')">vue préparation</a> pour le lien avec l’évaluation.</p></div>`;
-  const ev=`<div class="evalbox"><h4>Ce que la séance prépare pour l’évaluation</h4><ul>${s.eval.map(x=>`<li><b>${EVAL_SHORT[x[0]]}.</b> ${x[1]}</li>`).join('')}</ul></div>`;
+  const ev=`<div class="evalbox"><h4>Ce que la séance prépare pour l’évaluation</h4><ul>${s.eval.map(x=>`<li><b>${(state.c==='t'&&EVAL_SHORT_T[x[0]])||EVAL_SHORT[x[0]]}.</b> ${x[1]}</li>`).join('')}</ul></div>`;
   return head+ev+blocks+`<div class="legend-once">${LEGEND}</div>`+sessTable(s)+'</div>';
 }
 

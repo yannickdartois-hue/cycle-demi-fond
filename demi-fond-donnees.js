@@ -91,7 +91,7 @@ const SCH={
   cones:[{s:startS(300),t:'projet 300 m',cls:'o',toff:10.5},{s:startS(330),t:'330 m',cls:'o',toff:10.5},{s:startS(355),t:'355 m',cls:'o',toff:10.5}],
   runners:[{s:startS(300),l:'A',off:3.8},{s:startS(330),l:'A',off:3.8},{s:startS(355),l:'A',off:3.8},{s:182,l:'B',team:'n',off:-6}],
   texts:[{x:PIN.x,y:PIN.y-6,t:'chacun part de son plot,',cls:'w'},{x:PIN.x,y:PIN.y+12,t:'tous visent la ligne d’arrivée à 1’30',cls:'w'}],
-  cap:'Le coureur place son plot de départ à sa distance projet avant la ligne d’arrivée. Au sifflet de 1’30, il s’arrête : la zone donne les points d’efficacité (référentiel du lycée) : Z4 à ±5 m = 4 pts ; Z3 de +5 à +15 m = 3 ; Z2 de −5 à −15 m = 2 ; Z1 au-delà de 15 m = 1 (trop loin) ou 0,5 (trop court).'},
+  cap:'Le coureur place son plot de départ à sa distance projet avant la ligne d’arrivée. Au sifflet de 1’30, il s’arrête : la zone donne la moitié de l’indice technique (protocole du lycée, version 6) : Z4 à ±5 m = 3 pts ; Z3 de +5 à +15 m = 2,25 ; Z2 de −5 à −15 m = 1,5 ; Z1 au-delà de 15 m = 0,75 (trop loin) ou 0,5 (trop court).'},
  d500:{alt:'500 m : départ, passage au 250 m, arrivée',plots:'50',
   cones:[{s:100,t:'départ 500 m',cls:'o',toff:-7},{s:150,t:'250 m',cls:'',toff:10.5},{s:0,t:'',cls:'r'}],
   runners:[{s:102,l:'A'},{s:150,l:'B',team:'n',off:-6}],runs:[{a:104,b:196}],
@@ -169,6 +169,8 @@ SCH.d300200={alt:'300 m puis 200 m',plots:'50',
   cap:'Le 300 m part en face de la ligne (100 m après elle) et finit sur la ligne ; 1 min plus tard, le 200 m part de la ligne et y revient. Le coach reste sur la pelouse à hauteur de la ligne.'};
 SCH.projetS=Object.assign({},SCH.projet,{alt:'1’30 avec projet : zones d’arrivée de Seconde',
   cap:'Le coureur place son plot de départ à sa distance projet avant la ligne d’arrivée. Au sifflet de 1’30, il s’arrête sur place : la zone donne les points d’efficacité de Seconde : Z4 (à 5 m de la ligne) = 3 pts ; Z3 (5 à 15 m après) = 2 ; Z2 (5 à 15 m avant) = 1 ; Z1 (plus de 15 m) = 0.'});
+/* 26/12/2026 : la Terminale suit le protocole v6 (performance /6 + indice technique /6), la Seconde garde son barème */
+const EVAL_SHORT_T={afl1:'AFL1 · performance (/6) et indice technique (/6)'};
 const EVAL_SHORT={afl1:'AFL1 · performance (/8) et efficacité du projet sur 1’30 (/4)',afl2:'AFL2 · s’entraîner : carnet, préparation, projet de course',afl3:'AFL3 · coach, chronométreur, juge'};
 const S_ACC={t:'Accueil, règles et binômes',k:'Organisation',
   disp:'Classe assise sur la pelouse, face à la ligne d’arrivée. Le professeur montre la piste : sens de course (corde à gauche), ligne d’arrivée, grands plots jaunes tous les 50 m, plots tous les 10 m. Présentation de l’épreuve de fin de cycle (S8) : 3’ au plot, 10 min de récupération, 1’30 avec projet de distance.',
@@ -393,7 +395,7 @@ const LIB={
  c3:{t:'C3 · 1’30 avec projet',k:'Course 3',sch:'projet',
   disp:'Vague A à 24’, vague B à 30’. Chacun part de son plot, posé à la distance projet avant la ligne ; tous partent au même sifflet. Le professeur annonce « 45 » et siffle l’arrêt à 1’30.',
   four:'Coureur : annonce son projet définitif et pose son plot 3 min avant le départ. Coach : vérifie le plot en comptant les plots, se place au bord de la pelouse au niveau des zones, juge la zone et mesure l’écart. Professeur : sifflets, contrôle des plots de départ.',
-  deroul:['Zone 4 : ± 5 m = 4 pts ; zone 3 : +5 à +15 m = 3 ; zone 2 : −5 à −15 m = 2 ; zone 1 : 1 (trop loin) ou 0,5 (trop court).','Distance réalisée = projet + écart ; note de performance au barème.','Après la course : 3 min de marche, pouls, puis retour au calme.'],
+  deroul:['Zone 4 : ± 5 m = 3 pts ; zone 3 : +5 à +15 m = 2,25 ; zone 2 : −5 à −15 m = 1,5 ; zone 1 : 0,75 (trop loin) ou 0,5 (trop court).','Distance réalisée = projet + écart ; note de performance au barème.','Après la course : 3 min de marche, pouls, puis retour au calme.'],
   cons:['Projet du C3 = projet prévu, ajusté à la fatigue des deux 500 m (− 5 à − 10 m si C2 a été très dur).','Au « 45 », être à la moitié du projet. Au sifflet : arrêt sur place jusqu’à la lecture du coach.'],
   reus:'Zone 4 ou zone 3.'},
  c100:{t:'Prise d’allure : 3 × 100 m',k:'Allure spécifique',sch:'c100',
@@ -440,7 +442,7 @@ const T_SESSIONS=[
    ref:{t:'500 m de référence',k:'Situation finale · course C1 sans projet chiffré',sch:'d500',
     disp:'Après 5 min de récupération active (marche puis footing très lent, pouls sous 120). Départ debout en face de la ligne (100 m après elle) : 2 tours et demi, arrivée sur la ligne. Plot bleu du 250 m à 150 m après la ligne : le coureur y passe à 50 m puis à 250 m. Vague A au sifflet, vague B 5 min plus tard.',
     four:'Coureur : court au mieux, sans projet chiffré, mais régulier. Coach : démarre au sifflet, se place sur la pelouse à hauteur du plot bleu, annonce le temps au 2e passage (250 m), puis rejoint la ligne pour le temps final ; note les deux temps et le pouls. Professeur : départs, contrôle de quelques temps.',
-    deroul:['Temps du 2e 250 m = temps final − temps au 250 m.','Vitesse en km/h = 1 800 ÷ temps en secondes (2’00 = 120 s → 15 km/h).','Note sur 8 au barème (outil « Évaluation ») : c’est la référence du cycle.','Pouls 15’’ × 4 à l’arrivée, puis 5 min de marche avant de devenir coach.'],
+    deroul:['Temps du 2e 250 m = temps final − temps au 250 m.','Vitesse en km/h = 1 800 ÷ temps en secondes (2’00 = 120 s → 15 km/h).','Note sur 6 au barème (outil « Évaluation ») : c’est la référence du cycle.','Pouls 15’’ × 4 à l’arrivée, puis 5 min de marche avant de devenir coach.'],
     cons:['La 2e moitié au moins aussi vite que la 1re : le 1er tour ne doit pas « faire plaisir ».','Effort 9 à 10 sur 10 et pouls à 180 et plus à l’arrivée : c’est normal sur 500 m.','Doubler par l’extérieur, ne pas couper la corde ; après la ligne, continuer en marchant dans le couloir 3.'],
     reus:'Écart entre les deux 250 m inférieur à 3 secondes.',moins:'Départ par groupes de 4 de même niveau, pour ne pas partir dans le paquet.',plus:'Annoncer son temps estimé avant de partir et noter l’écart, comme à l’épreuve.'},
    e130:{t:'1’30 : j’estime ma distance',k:'Repère pour le projet du 1’30',sch:'p130',
@@ -450,7 +452,7 @@ const T_SESSIONS=[
     cons:['À 45’’, être à la moitié de son estimation : la 2e moitié au moins aussi longue que la 1re.','On court après le 500 m : c’est la situation du C3 de l’épreuve. Effort 9 à 10 sur 10 à l’arrivée.','Au sifflet : arrêt sur place jusqu’à la lecture du coach ; les autres doublent par l’extérieur.'],
     reus:'Distance réalisée à 20 m près de l’estimation ; 2e moitié ≥ 1re.',moins:'Estimation à 1’30 seulement.',plus:'Estimations à 45’’, 1’ et 1’30.'}
   },
-  bilan:'Carnet : temps au tour moyen, 500 m de référence et sa note sur 8, écarts entre distances estimées et réalisées au 1’30. Première idée de la répartition AFL2 / AFL3 (6/2, 4/4 ou 2/6), à confirmer avant T7.'},
+  bilan:'Carnet : temps au tour moyen, 500 m de référence et sa note sur 6, écarts entre distances estimées et réalisées au 1’30. Première idée de la répartition AFL2 / AFL3 (6/2, 4/4 ou 2/6), à confirmer avant T7.'},
 
  {id:'t2',n:'T2',short:'VMA',title:'Alterner les allures et trouver sa VMA',lv:3,tab:'vma',
   lead:'Leçon 2 du carnet : des tours de plus en plus rapides pour sentir les allures, puis le test 10 × 36’’/24’’. Les tableaux d’allures du cycle en dépendent.',
@@ -544,7 +546,7 @@ const T_SESSIONS=[
   lead:'Des distances qui s’allongent pendant que l’allure monte (100 à 300 m, jusqu’à 120 %), pour apprendre à tenir quand les jambes brûlent. Puis l’épreuve complète, comme le jour J : deux 500 m séparés de 10 min (le 2e à moins de 3 secondes du 1er), puis le 1’30 avec projet.',
   tl:[['Échauffement autonome',15,'warm'],['Résistance : 100 à 300 m',22,'res'],['500 m n°1',12,'k1'],['500 m n°2, 10 min après',18,'k2'],['1’30 avec projet, comme à l’épreuve',13,'proj'],['Bilan et carnet',10,'bilan']],
   warm:'Fin d’échauffement : 2 accélérations, la 2e à l’allure du 500 m.',
-  eval:[['afl1','Deux 500 m à 10 min d’écart puis le 1’30 : la logique de C1, C2 et C3 à l’épreuve.'],['afl1','1’30 : zones d’arrivée (/4).'],['afl2','Récupération de 10 min organisée comme le jour J.']],
+  eval:[['afl1','Deux 500 m à 10 min d’écart puis le 1’30 : la logique de C1, C2 et C3 à l’épreuve.'],['afl1','1’30 : zones d’arrivée (/3).'],['afl2','Récupération de 10 min organisée comme le jour J.']],
   ex:{
    res:{t:'Résistance : 100-200-250-300 m',k:'Travail du dernier 500 m',sch:'pyrT6',
     disp:'100 m à 100 %, 200 m à 105 %, 250 m à 110 %, 300 m à 120 % de la VMA. Récupérations : 2’, 2’30, 3’, en alternance des vagues. Toutes les arrivées sur la ligne.',
@@ -566,7 +568,7 @@ const T_SESSIONS=[
   lead:'L’épreuve en vrai : projets annoncés, échauffement seul observé, 3 courses avec 10 min de récupération, notes au barème. Le bilan dit ce qu’il faut travailler en T8.',
   tl:[['Échauffement autonome observé',20,'warm'],['Projets et installation',5,'inst'],['C1 · 500 m',12,'c1'],['C2 · 500 m',12,'c2'],['C3 · 1’30 avec projet',12,'c3'],['Retour au calme et auto-évaluation',12,'rac'],['Notes et bilan',17,'bilan']],
   warm:'Observé avec la grille de l’outil « Échauffement » ; retour individuel en fin de séance.',
-  eval:[['afl1','Note blanche /12 : performance /8 et efficacité /4.'],['afl2','Échauffement et projet observés comme le jour J.'],['afl3','Le coach chronomètre, annonce le passage au 250 m, vérifie le plot du 1’30.']],
+  eval:[['afl1','Note blanche /12 : performance /6 et indice technique /6 (arrivée du 1’30 /3, temps projets des 500 m /3).'],['afl2','Échauffement et projet observés comme le jour J.'],['afl3','Le coach chronomètre, annonce le passage au 250 m, vérifie le plot du 1’30.']],
   ex:{inst:LIB.inst,c1:LIB.c1,c2:LIB.c2,c3:LIB.c3,rac:T_RAC},
   bilan:'Chacun calcule sa note blanche (outil « Évaluation ») et choisit son thème pour T8 : 1er 500 (départ mal réglé), 2e 500 (chute de vitesse), ou 1’30 (zone ratée). Puis page « Je me situe » : il se place sur les degrés AFL2 et AFL3 et choisit sa répartition (6/2, 4/4, 2/6), à annoncer avant l’épreuve.'},
 
@@ -598,7 +600,7 @@ const T_SESSIONS=[
   lead:'Épreuve du référentiel du lycée : 500 m, 500 m et 1’30, 10 min entre les courses, en binôme ; projets annoncés au professeur avant la première course ; échauffement observé.',
   tl:[['Échauffement autonome observé',20,'warm'],['Projets et installation',5,'inst'],['C1 · 500 m',12,'c1'],['C2 · 500 m',12,'c2'],['C3 · 1’30 avec projet',12,'c3'],['Retour au calme et auto-évaluation',12,'rac'],['Notes',17,'bilan']],
   warm:'Sans fiche, observé (AFL2).',
-  eval:[['afl1','Performance /8 (moyenne des notes des 3 courses) et efficacité /4 (zone du 1’30).'],['afl2','Carnet, échauffement, projet : 2, 4 ou 6 points selon le choix de l’élève.'],['afl3','Coach-chronométreur-juge : 6, 4 ou 2 points.']],
+  eval:[['afl1','Performance /6 (moyenne des deux 500 m, puis moyenne avec le 1’30) et indice technique /6 (arrivée du 1’30 /3, temps projets des 500 m /3).'],['afl2','Carnet, échauffement, projet : 2, 4 ou 6 points selon le choix de l’élève.'],['afl3','Coach-chronométreur-juge : 6, 4 ou 2 points.']],
   ex:{inst:LIB.inst,c1:LIB.c1,c2:LIB.c2,c3:LIB.c3,rac:T_RAC},
   bilan:'Saisie des notes dans l’outil « Évaluation ». Le professeur relève les chronos officiels au départ de chaque vague et contrôle les temps des coachs.'}
 ];
@@ -611,7 +613,7 @@ const JEUX_T={
  t4:{pyr:{n:'La pyramide à contrat',r:'Même contrat d’équipe qu’en T3, sur la pyramide 125-250-375-500-375-250-125. Le 500 m à 112 % compte double : c’est l’allure des 500 m de l’épreuve.',p:'écart d’équipe ≤ 5’’ = 3 pts, ≤ 10’’ = 1 pt par distance ; doublé sur le 500 m ; équipe gagnante de T3 + T4 annoncée en fin de séance'}}
 };
 T_SESSIONS.forEach(s=>{const J=JEUX_T[s.id];if(!J)return;Object.keys(J).forEach(k=>{if(s.ex[k])s.ex[k]=Object.assign({},s.ex[k],{jeu:J[k]})})});
-T_SESSIONS[0].bilan='Carnet : temps au tour moyen, 500 m de référence et sa note sur 8, écarts entre distances estimées et réalisées au 1’30. Équipes de 2 binômes (niveaux mélangés) gardées jusqu’à T4 ; résultats des deux challenges du jour. Première idée de la répartition AFL2 / AFL3 (6/2, 4/4 ou 2/6), à confirmer avant T7.';
+T_SESSIONS[0].bilan='Carnet : temps au tour moyen, 500 m de référence et sa note sur 6, écarts entre distances estimées et réalisées au 1’30. Équipes de 2 binômes (niveaux mélangés) gardées jusqu’à T4 ; résultats des deux challenges du jour. Première idée de la répartition AFL2 / AFL3 (6/2, 4/4 ou 2/6), à confirmer avant T7.';
 T_SESSIONS[3].bilan='Carnet : temps prévu et réalisé du 500 m à 112 %, première estimation du projet de C1. Annonce de l’équipe gagnante des contrats de T3 et T4 ; à partir de T5, on revient au binôme seul.';
 const LEGEND=`<div class="legend"><span><i class="dot" style="background:var(--accent)"></i>coureur</span><span><i class="dot" style="background:var(--team-n)"></i>coach, observateur</span><span><i class="liner"></i>course</span><span><i class="lineo"></i>retour</span><span>plots : plats tous les 10 m · coupelles orange tous les 20 m · grands jaunes tous les 50 m</span></div>`;
 SESSIONS.concat(T_SESSIONS).forEach(s=>s.orig=s.status||'next');
