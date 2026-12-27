@@ -233,7 +233,7 @@ const SESSIONS=[
   },
   bilan:'Classement du jour des binômes (points des deux challenges). VMA provisoire = grands plots jaunes franchis pendant le 3’ à fond (au demi-plot près) ; elle est mesurée en S2 au test 36’’/24’’. Chacun recopie sa ligne du tableau « Mes cibles » dans le carnet. Groupes de vitesse (G1 moins de 10 km/h, G2 10 à 11,5, G3 12 à 13,5, G4 14 et plus) ; coureur et coach dans deux groupes différents. Retour au calme : marche, étirements doux.'},
 
- {id:'s2',n:'S2',short:'36’’/24’’, 1’30, 400 m',title:'Ma VMA (test 36’’/24’’), mon 1’30 et des 400 m réguliers',lv:1,tab:'cour',
+ {id:'s2',n:'S2',short:'36’’/24’’, 1’30, 400 m',title:'Ma VMA (test 36’’/24’’), mon 1’30 et des 400 m réguliers',lv:1,tab:'s2v',
   lead:'Deux mesures : le test 36’’/24’’, qui donne la VMA, et le 1’30 mesuré, qui donne la distance du premier projet. Puis 3 × 400 m à 85 % de la VMA pour apprendre à courir au temps. Échauffement guidé, mais ce sont les élèves qui annoncent l’étape suivante.',
   tl:[['Échauffement guidé',18,'warm'],['Test VMA 36’’/24’’ · vague A',13,'testA'],['Test VMA 36’’/24’’ · vague B',13,'testB'],['Récupération active',4,'ra'],['Le 1’30 mesuré',14,'p130'],['3 × 400 m à 85 % de ma VMA',18,'r400'],['Bilan et carnet',10,'bilan']],
   warm:'Les élèves annoncent la partie suivante et vérifient les 3 signes. Fin d’échauffement : 2 accélérations de 60 m.',
@@ -338,7 +338,7 @@ const SESSIONS=[
     cons:['Un seul atelier : celui qui répond au problème de l’épreuve blanche, pas celui qu’on préfère.','Sécurité : les coachs restent sur la pelouse ; à l’arrêt, on sort vers la pelouse en regardant derrière.','Pouls 15’’ × 4 après la dernière répétition, noté avec les écarts.'],
     reus:'Écart à la cible réduit d’une répétition à l’autre ; dernière répétition à 5 m près (A, B) ou à 2 secondes près (C).',moins:'Une répétition de moins.',plus:'Aucune annonce du coach : le coureur estime son écart avant de l’entendre.'},
    rg:S_3MIN({t:'Répétition générale : 3’ à 95 %',k:'Routine de l’épreuve · C1',
-    disp:'Comme à l’épreuve : départ groupé sur la ligne, vague A au sifflet (0’), vague B à 4’. Le professeur siffle la mi-course (1’30) et l’arrêt (3’). 3’ à 95 % de la VMA de travail, distance et mi-course annoncées avant (VMA 12 → 570 m, mi-course 285 m). Le 1’30 avec projet final suit 10 min après chaque 3’.',
+    disp:'Comme à l’épreuve : départ groupé sur la ligne, vague A au sifflet (0’), vague B à 4’. Le professeur siffle la mi-course (1’30) et l’arrêt (3’). 3’ à 95 % de la VMA de travail, distance et mi-course annoncées avant (VMA 12 → 570 m, mi-course 280 m). Le 1’30 avec projet final suit 10 min après chaque 3’.',
     avant:['Distance visée = VMA × 50 × 0,95 ; mi-course = la moitié. Les deux sont écrites avant le départ.','Après le 3’ : 10 min de récupération organisée comme à l’épreuve (marche, trot très lent, boire, projet du 1’30 ajusté avec le coach).'],
     reus:'Distance à 20 m près de l’annonce ; 2e moitié ≥ 1re moitié.',moins:'Viser 90 %.',plus:'Aucune annonce de temps pendant la course.'}),
    proj:S_PROJ({t:'1’30 avec projet final, 10 min après le 3’',avant:['Vague A à 13’, vague B à 17’ : 10 min après la fin de son 3’, comme à l’épreuve.','Projet final ajusté après le 3’ : le binôme l’écrit et le justifie par ses chiffres.']})},
@@ -560,7 +560,7 @@ const T_SESSIONS=[
    k2:Object.assign({},LIB.c2,{t:'500 m n°2, 10 min après',k:'Allure de l’épreuve · C2',
     reus:'Écart entre les deux 500 m inférieur à 3 secondes.',moins:'2e course ramenée à 400 m.',plus:'Pas d’annonce au 250 m : le coureur se règle seul.'}),
    proj:Object.assign({},T_PROJ,{t:'1’30 avec projet, après les deux 500 m',
-    deroul:['Projet = dernière distance réalisée au 1’30, ajustée à la fatigue des deux 500 m. Repère : 110 % de la VMA (VMA 12 → 330 m ; VMA 15 → 410 m). Le binôme décide et écrit pourquoi.','Distance réalisée = projet + écart ; vitesse = distance ÷ 25.']})
+    deroul:['Projet = dernière distance réalisée au 1’30, ajustée à la fatigue des deux 500 m. Repère : 110 % de la VMA (VMA 12 → 330 m ; VMA 15 → 415 m). Le binôme décide et écrit pourquoi.','Distance réalisée = projet + écart ; vitesse = distance ÷ 25.']})
   },
   bilan:'Carnet : temps et passages au 250 m des deux 500 m, écart entre les deux (objectif : moins de 3 secondes), zone du 1’30. Bilan : le coach fixe un objectif chiffré pour l’épreuve blanche (niveau 3), vérifié automatiquement en T7.'},
 
