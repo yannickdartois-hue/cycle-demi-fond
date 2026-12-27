@@ -468,7 +468,9 @@ try{if(window.self!==window.top)document.documentElement.classList.add('outil')}
 <style>html.outil .wrap>header,html.outil .wrap>nav,html.outil .wrap>.foot,html.outil body>header.top{display:none!important}html.outil .wrap{padding-top:12px}:root.outil:not(.x){--cy-s:#0F766E;--cy-s-bg:#DDF3F0}</style>
 <style>/* Lisibilité terrain : textes à 15 px minimum à l'écran ; tailles d'origine à l'impression. */@media print{:root{--fs-min:0px}}</style>
 <link rel="stylesheet" href="eps-charte-v1.css">
-<style>/* Charte v1 — Demi-fond : couleur de l'activité ; cycles : s=clair, t=foncé, p=normal */
+<style>/* Frise des durées : assez de place pour que la flèche du minuteur ne recouvre plus « 15 min » */
+@media screen{.timeline>.tl-b{min-width:134px}body.gym .timeline>.tl-b{min-width:166px}}
+/* Charte v1 — Demi-fond : couleur de l'activité ; cycles : s=clair, t=foncé, p=normal */
 :root{--act:#b91c1c;--act-fonce:#731111;--act-pale:#f7e4e4;--act-sombre:#d88282;--act-pale-sombre:#3a1b21;
   --accent:#b91c1c;--accent-soft:#f7e4e4;--accent-fg:#ffffff;--sport:#b91c1c}
 :root[data-theme="dark"]{--accent:#d88282;--accent-soft:#3a1b21;--accent-fg:#0d1117;--sport:#d88282}
@@ -895,7 +897,7 @@ function renderBank(){
 function renderDiff(){
   return `<div class="panel"><span class="status st-next">Outil</span><h2>Travail par niveaux</h2><p class="lead">Les groupes de vitesse se font en ${state.c==='t'?'T2, après le test':'S1, après le 3’ rapide'}. Coureur et coach sont dans deux groupes différents.</p>
   <div class="tablewrap"><table><thead><tr><th>Groupe</th><th>VMA</th><th>${state.c==='t'?'500 m à 112 %':'1’30 à 105 %'}</th><th>Ce qu’on ajuste</th></tr></thead><tbody>
-   <tr><td><b>G1</b></td><td>moins de 10 km/h</td><td class="num">${state.c==='t'?fT(tSec(500,9*1.12)):fD(dist(90,9*1.05))} (VMA 9)</td><td>${state.c==='t'?'Intensités −5 %, 400 m à la place du 500 m dans les pyramides, récupération + 1 min.':'3’ visé à 90 %, récupération + 1 min.'} Marche autorisée pendant la récupération active.</td></tr>
+   <tr><td><b>G1</b></td><td>moins de 10 km/h</td><td class="num">${state.c==='t'?fT(tSec(500,9*1.12)):fD(dist(90,9*1.05))} (VMA 9)</td><td>${state.c==='t'?'Intensités −5 %, 400 m à la place du 500 m dans les pyramides, récupération + 1 min.':'3’ visé à 95 %, récupération + 1 min.'} Marche autorisée pendant la récupération active.</td></tr>
    <tr><td><b>G2</b></td><td>10 à 11,5</td><td class="num">${state.c==='t'?fT(tSec(500,10.5*1.12)):fD(dist(90,10.5*1.05))} (VMA 10,5)</td><td>Séances telles quelles ; attention aux départs trop rapides.</td></tr>
    <tr><td><b>G3</b></td><td>12 à 13,5</td><td class="num">${state.c==='t'?fT(tSec(500,12.5*1.12)):fD(dist(90,12.5*1.05))} (VMA 12,5)</td><td>Séances telles quelles, variable « + » des fiches.</td></tr>
    <tr><td><b>G4</b></td><td>14 et plus</td><td class="num">${state.c==='t'?fT(tSec(500,15*1.12)):fD(dist(90,15*1.05))} (VMA 15)</td><td>Variable « + », situations N3-N4 de la banque ; ils coachent un élève de G1 ou G2.</td></tr>
