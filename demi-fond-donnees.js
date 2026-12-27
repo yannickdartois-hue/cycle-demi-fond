@@ -494,7 +494,7 @@ const T_SESSIONS=[
     disp:'Plots tous les 10 m depuis la ligne ; départ commun sur la ligne, couloirs 1 et 2. En 36’’, plots franchis = km/h : plot cible = 1,1 × VMA pour les 5 premières répétitions (VMA 12 → 13e plot ; VMA 15 → 16,5e), puis 1,2 × VMA pour les 5 suivantes (VMA 12 → 14,5e ; VMA 15 → 18e). Aller-retour : toute la vague court dans le même sens. Vague A puis vague B.',
     four:'Coureur : arrive à son plot au sifflet, ni avant ni après ; aux retours, il vise la ligne et s’annonce lui-même. Coach : sur la pelouse à hauteur du plot cible, juge les allers (« tôt », « pile », « tard ») et coche. Professeur : sifflets au départ et à la fin des 36’’, « moitié » à 18’’.',
     deroul:['10 × 36’’/36’’ par vague (12 min), transition 2 min.','36’’ de récupération : marcher autour de son plot, couloirs 1 et 2, puis s’y replacer pour le retour.','Pouls 15’’ × 4 après la 10e répétition.'],
-    cons:['120 % : allure du 1’30 de l’épreuve.','Se caler dans les 10 premiers mètres ; tôt deux fois → je ralentis ; tard deux fois → j’accélère.','Pouls repère en fin de série : 180 et plus ; effort 7 à 8 sur 10.','Sécurité : on ne se retourne pas avant le sifflet ; celui qui s’arrête sort vers la pelouse.'],
+    cons:['110 % : allure du 1’30 de l’épreuve ; 120 % : plus vite que l’épreuve.','Se caler dans les 10 premiers mètres ; tôt deux fois → je ralentis ; tard deux fois → j’accélère.','Pouls repère en fin de série : 180 et plus ; effort 7 à 8 sur 10.','Sécurité : on ne se retourne pas avant le sifflet ; celui qui s’arrête sort vers la pelouse.'],
     reus:'8 répétitions sur 10 à 1 plot près.',moins:'105 puis 110 %.',plus:'6 à 110 %, 6 à 120 %.'}
   },
   bilan:'Carnet : écarts prévu-réalisé, pouls, effort ressenti de 1 à 10. Question : à quel pourcentage de ta VMA cours-tu ton 500 m de T1 ? (vitesse = 1 800 ÷ temps en secondes).'},
@@ -589,7 +589,7 @@ const T_SESSIONS=[
     disp:'Les binômes travaillent en même temps, chacun sur sa séance. Piste partagée : couloir 1 pour les courses longues et les intermittents ; les fractions partent et finissent sur la ligne ; les coachs restent sur la pelouse.',
     four:'Coureur : réalise sa séance. Coach : chronomètre et note, puis on inverse (ou les deux courent en alternance dans la même séance). Professeur : passe de binôme en binôme, vérifie qu’on fait ce qui est écrit.',
     deroul:['Exemples (1 500 m rapides au plus) : 6 × 36’’/36’’ à 110 % (capacité) ; 4 × 250 m à 110 %, 1’ de récupération (allure spécifique) ; 3 × 300 m à 105 %, 3’ de récupération (2e 500 m).','Jusqu’à 8 répétitions notées : temps prévu et temps réalisé, à 2 secondes près ; pouls et ressenti.'],
-    cons:['Respecter les récupérations écrites : c’est un paramètre de la charge.','Ressenti attendu : allure spécifique 7 à 8 sur 10 ; puissance (6’ à 95 %) 5 à 8 sur 10.','Sécurité : regarder derrière avant de partir ; doubler par l’extérieur ; personne ne s’arrête dans le couloir 1.'],
+    cons:['Respecter les récupérations écrites : c’est un paramètre de la charge.','Ressenti attendu : allure spécifique 7 à 8 sur 10 ; puissance (6’ à 90 %) 5 à 8 sur 10.','Sécurité : regarder derrière avant de partir ; doubler par l’extérieur ; personne ne s’arrête dans le couloir 1.'],
     reus:'Séance réalisée telle qu’écrite ; écart prévu-réalisé noté.',
     moins:'Récupérations allongées de 30 s ; volume vers 1 000 m.',plus:'Récupérations raccourcies (36’’/24’’ au lieu de 36’’/36’’) ; volume jusqu’à 1 500 m.'},
    c100:LIB.c100
