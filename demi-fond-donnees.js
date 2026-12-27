@@ -91,7 +91,7 @@ const SCH={
   cones:[{s:startS(300),t:'projet 300 m',cls:'o',toff:10.5},{s:startS(330),t:'330 m',cls:'o',toff:10.5},{s:startS(355),t:'355 m',cls:'o',toff:10.5}],
   runners:[{s:startS(300),l:'A',off:3.8},{s:startS(330),l:'A',off:3.8},{s:startS(355),l:'A',off:3.8},{s:182,l:'B',team:'n',off:-6}],
   texts:[{x:PIN.x,y:PIN.y-6,t:'chacun part de son plot,',cls:'w'},{x:PIN.x,y:PIN.y+12,t:'tous visent la ligne d’arrivée à 1’30',cls:'w'}],
-  cap:'Le coureur place son plot de départ à sa distance projet avant la ligne d’arrivée. Au sifflet de 1’30, il s’arrête : la zone donne la moitié de l’indice technique (protocole du lycée, version 6) : Z4 à ±5 m = 3 pts ; Z3 de +5 à +15 m = 2,25 ; Z2 de −5 à −15 m = 1,5 ; Z1 au-delà de 15 m = 0,75 (trop loin) ou 0,5 (trop court).'},
+  cap:'Le coureur place son plot de départ à sa distance projet avant la ligne d’arrivée. Au sifflet de 1’30, il s’arrête : la zone donne la moitié de l’indice technique (protocole du lycée, version 6) : Z4 à ±5 m = 3 pts ; Z3 de +5 à +15 m = 2,25 ; Z2 de −5 à −15 m = 1,5 ; Z1 au-delà de 15 m = 0,75 (trop loin) ou 0,5 (trop court). Entre deux plots, le coach prend le plus loin de la ligne.'},
  d500:{alt:'500 m : départ, passage au 250 m, arrivée',plots:'50',
   cones:[{s:100,t:'départ 500 m',cls:'o',toff:-7},{s:150,t:'250 m',cls:'',toff:10.5},{s:0,t:'',cls:'r'}],
   runners:[{s:102,l:'A'},{s:150,l:'B',team:'n',off:-6}],runs:[{a:104,b:196}],
@@ -168,7 +168,7 @@ SCH.d300200={alt:'300 m puis 200 m',plots:'50',
   texts:[{x:PIN.x,y:PIN.y-4,t:'300 m : en face de la ligne',cls:'w'},{x:PIN.x,y:PIN.y+14,t:'200 m : départ sur la ligne, 1 min après',cls:'w'}],
   cap:'Le 300 m part en face de la ligne (100 m après elle) et finit sur la ligne ; 1 min plus tard, le 200 m part de la ligne et y revient. Le coach reste sur la pelouse à hauteur de la ligne.'};
 SCH.projetS=Object.assign({},SCH.projet,{alt:'1’30 avec projet : zones d’arrivée de Seconde',
-  cap:'Le coureur place son plot de départ à sa distance projet avant la ligne d’arrivée. Au sifflet de 1’30, il s’arrête sur place : la zone donne les points d’efficacité de Seconde : Z4 (à 5 m de la ligne) = 3 pts ; Z3 (5 à 15 m après) = 2 ; Z2 (5 à 15 m avant) = 1 ; Z1 (plus de 15 m) = 0.'});
+  cap:'Le coureur place son plot de départ à sa distance projet avant la ligne d’arrivée. Au sifflet de 1’30, il s’arrête sur place : la zone donne les points d’efficacité de Seconde : Z4 (à 5 m de la ligne) = 3 pts ; Z3 (5 à 15 m après) = 2 ; Z2 (5 à 15 m avant) = 1 ; Z1 (plus de 15 m) = 0. Entre deux plots, le coach prend le plus loin de la ligne.'});
 /* 26/12/2026 : la Terminale suit le protocole v6 (performance /6 + indice technique /6), la Seconde garde son barème */
 const EVAL_SHORT_T={afl1:'AFL1 · performance (/6) et indice technique (/6)'};
 const EVAL_SHORT={afl1:'AFL1 · performance (/8) et efficacité du projet sur 1’30 (/4)',afl2:'AFL2 · s’entraîner : carnet, préparation, projet de course',afl3:'AFL3 · coach, chronométreur, juge'};
@@ -193,7 +193,7 @@ function S_3MIN(extra){const e=Object.assign({},extra||{}),b={t:'Le 3’ au plot
   if(e.avant){b.deroul=e.avant.concat(b.deroul);delete e.avant}return Object.assign(b,e)}
 function S_PROJ(extra){const e=Object.assign({},extra||{}),b={t:'1’30 avec projet de distance',k:'Fil rouge 2 · course C2 de l’épreuve',sch:'projetS',
   disp:'Plots tous les 10 m pour placer son plot ; zones d’arrivée marquées autour de la ligne (−15, −5, +5, +15 m). Chacun part de son plot, posé à sa distance projet avant la ligne ; tous partent au même sifflet et visent la ligne au sifflet de 1’30. Vague A, 3 min de placement, vague B.',
-  four:'Coureur : annonce sa distance projet, pose son plot en comptant les plots, court régulier, s’arrête sur place au sifflet. Coach : vérifie le plot avant le départ ; au centre de la pelouse, au « 45 » du professeur, regarde si son coureur est en avance ou en retard sur la moitié du projet ; puis se place au niveau des zones, juge la zone et mesure l’écart en mètres. Professeur : sifflet de départ, « 45 » à mi-course, sifflet de fin.',
+  four:'Coureur : annonce sa distance projet, pose son plot en comptant les plots, court régulier, s’arrête sur place au sifflet. Coach : vérifie le plot avant le départ ; au centre de la pelouse, au « 45 » du professeur, regarde si son coureur est en avance ou en retard sur la moitié du projet ; puis se place au niveau des zones, lit le plot au sifflet (entre deux plots : le plus loin de la ligne), juge la zone et note l’écart. Professeur : sifflet de départ, « 45 » à mi-course, sifflet de fin.',
   deroul:['Placer son plot : 1’30 à V km/h = V × 25 m. Projet 300 m → un tour + 100 m : plot 100 m avant la ligne. Projet 340 m → un tour + 140 m : plot 140 m avant la ligne, soit 60 m après elle.','Mi-course (45’’) = moitié du projet (projet 340 m → 170 m).','Écart : + si le coureur a dépassé la ligne, − s’il ne l’a pas atteinte. Distance réalisée = projet + écart ; vitesse = distance ÷ 25.'],
   cons:['Même allure du début à la fin : la ligne doit arriver au sifflet, pas avant.','Allure du 1’30 : 105 à 110 % de la VMA de travail ; je ne parle plus. Pouls repère à l’arrivée : 170 à 190.','Zones de Seconde : Z4 (à 5 m de la ligne) = 3 pts ; Z3 (5 à 15 m après) = 2 ; Z2 (5 à 15 m avant) = 1 ; Z1 (plus de 15 m) = 0.','Au sifflet : arrêt sur place jusqu’à la lecture du coach ; les autres doublent par l’extérieur.'],
   reus:'Zone 4 ou zone 3.',moins:'Zones élargies à ± 10 m ; le coach crie « en avance » ou « en retard » au « 45 ».',plus:'Projet + 5 m, sans annonce à mi-course.'};
@@ -317,7 +317,7 @@ const SESSIONS=[
     reus:'Distance à 20 m près du projet ; 2e moitié ≥ 1re moitié.'},
    e2:{t:'C2 · 1’30 avec projet',k:'Course 2',sch:'projetS',
     disp:'Vague A à 12’, vague B à 18’ (comptés depuis le départ du C1) : environ 9 min de récupération pour chacun. Chacun part de son plot, posé à la distance projet avant la ligne ; tous partent au même sifflet. Le professeur annonce « 45 » et siffle l’arrêt à 1’30.',
-    four:'Coureur : annonce son projet définitif et pose son plot 3 min avant son départ. Coach : vérifie le plot en comptant les plots, se place au bord de la pelouse au niveau des zones, juge la zone et mesure l’écart. Professeur : sifflets, contrôle des plots de départ.',
+    four:'Coureur : annonce son projet définitif et pose son plot 3 min avant son départ. Coach : vérifie le plot en comptant les plots, se place au bord de la pelouse au niveau des zones, lit le plot au sifflet (entre deux plots : le plus loin de la ligne), juge la zone et note l’écart. Professeur : sifflets, contrôle des plots de départ.',
     deroul:['Le coureur peut ajuster son projet après son 3’ : projet ≈ distance du 3’ × 0,53 à 0,55 (600 m → 320 à 330 m). Il l’annonce avant de partir.','Zone : Z4 (à 5 m de la ligne) = 3 pts ; Z3 (5 à 15 m après) = 2 ; Z2 (5 à 15 m avant) = 1 ; Z1 = 0.','Distance réalisée = projet + écart : la note de performance se lit au barème de Seconde.'],
     cons:['Au « 45 », être à la moitié du projet.','Au sifflet : arrêt sur place jusqu’à la lecture du coach.'],
     reus:'Zone 4 ou zone 3.'},
@@ -375,7 +375,7 @@ const LIB={
   cons:['Comparer avec la dernière vitesse tenue aux tours (exercice 1) et avec la VMA de Seconde notée dans le carnet : un écart de plus de 1,5 km/h se discute avec le professeur.','Sécurité : au sifflet, ralentir en 2 pas sans se retourner ; doubler par l’extérieur.'],
   reus:'VMA calculée et vérifiée par le professeur pour chaque élève avant la fin de la séance.',moins:'8 répétitions (diviser par 8) pour un élève qui reprend.',plus:'Aucune : c’est un test.'},
  inst:{t:'Projets et installation',k:'Organisation',
-  disp:'Avant l’échauffement, le professeur installe : plot de départ des 500 m (en face de la ligne, 100 m après elle), plot bleu du 250 m (150 m après la ligne), zones du 1’30 (−15, −5, +5, +15 m), plots tous les 10 m. Une feuille de résultats par coach ; les plots de départ du 1’30 attendent au bord de la pelouse.',
+  disp:'Avant l’échauffement, le professeur installe : plot de départ des 500 m (en face de la ligne, 100 m après elle), plot bleu du 250 m (150 m après la ligne), zones du 1’30 (−15, −5, +5, +15 m), plots tous les 10 m : autour de la ligne, un plot tous les 5 m, de 20 m avant à 20 m après. Une feuille de résultats par coach ; les plots de départ du 1’30 attendent au bord de la pelouse.',
   four:'Coureur : donne au professeur son temps projet du 500 m (et le passage au 250 m qui va avec) et sa distance projet du 1’30, justifiés par le carnet. Coach : les recopie sur la feuille, vérifie son chrono. Professeur : rappelle les horaires de départ.',
   deroul:['Horaires, comptés depuis le premier sifflet : C1 à 0’ (vague A) et 6’ (vague B) ; C2 à 12’ et 18’ ; C3 à 24’ et 30’.','Rappel : passage au 250 m annoncé par le coach ; arrivée sur la ligne ; zones du 1’30.','La vague B finit son échauffement pendant le C1 de la vague A : dernière accélération 5 min avant son départ.'],
   cons:['L’écart entre temps projet et temps réalisé du 500 m est noté, comme la zone du 1’30 : le projet compte.'],
@@ -394,7 +394,7 @@ const LIB={
   reus:'Temps à 3 secondes près du projet annoncé ; écart C2 − C1 inférieur à 5 secondes.'},
  c3:{t:'C3 · 1’30 avec projet',k:'Course 3',sch:'projet',
   disp:'Vague A à 24’, vague B à 30’. Chacun part de son plot, posé à la distance projet avant la ligne ; tous partent au même sifflet. Le professeur annonce « 45 » et siffle l’arrêt à 1’30.',
-  four:'Coureur : annonce son projet définitif et pose son plot 3 min avant le départ. Coach : vérifie le plot en comptant les plots, se place au bord de la pelouse au niveau des zones, juge la zone et mesure l’écart. Professeur : sifflets, contrôle des plots de départ.',
+  four:'Coureur : annonce son projet définitif et pose son plot 3 min avant le départ. Coach : vérifie le plot en comptant les plots, se place au bord de la pelouse au niveau des zones, lit le plot au sifflet (entre deux plots : le plus loin de la ligne), juge la zone et note l’écart. Professeur : sifflets, contrôle des plots de départ.',
   deroul:['Zone 4 : ± 5 m = 3 pts ; zone 3 : +5 à +15 m = 2,25 ; zone 2 : −5 à −15 m = 1,5 ; zone 1 : 0,75 (trop loin) ou 0,5 (trop court).','Distance réalisée = projet + écart ; note de performance au barème.','Après la course : 3 min de marche, pouls, puis retour au calme.'],
   cons:['Projet du C3 = projet prévu, ajusté à la fatigue des deux 500 m (− 5 à − 10 m si C2 a été très dur).','Au « 45 », être à la moitié du projet. Au sifflet : arrêt sur place jusqu’à la lecture du coach.'],
   reus:'Zone 4 ou zone 3.'},
@@ -421,7 +421,7 @@ const T_RA={t:'Récupération active : 3 min à 70 %',k:'Mode « temps »',sch:'
 SESSIONS[1].ex.testA=Object.assign({},LIB.testA,{cons:LIB.testA.cons.concat(['Ce test peut surestimer très légèrement la VMA : le carnet le signale.'])});SESSIONS[1].ex.testB=LIB.testB;
 const T_PROJ={t:'1’30 avec projet de distance',k:'Situation finale · course C3 de l’épreuve',sch:'projet',
   disp:'Plots tous les 10 m ; zones d’arrivée (−15, −5, +5, +15 m). Chacun part de son plot, posé à la distance projet avant la ligne ; tous partent au même sifflet. Le professeur annonce « 45 » et siffle à 1’30. Vague A, 3 min de placement, vague B.',
-  four:'Coureur : annonce sa distance, place son plot. Coach : vérifie le plot ; au « 45 », regarde si son coureur est en avance ou en retard sur la moitié du projet ; puis juge la zone et note l’écart en mètres. Professeur : sifflets, contrôle des plots.',
+  four:'Coureur : annonce sa distance, place son plot. Coach : vérifie le plot ; au « 45 », regarde si son coureur est en avance ou en retard sur la moitié du projet ; puis lit le plot au sifflet (entre deux plots : le plus loin de la ligne), juge la zone et note l’écart. Professeur : sifflets, contrôle des plots.',
   deroul:['Projet = dernière distance réalisée au 1’30 (T1), ajustée à la fatigue du jour : la série 300 + 200 m vient d’être courue (− 5 à − 10 m ?). Le binôme décide et écrit pourquoi.','Distance réalisée = projet + écart ; vitesse = distance ÷ 25.'],
   cons:['Distance aux 45’’ = moitié du projet.','Comme au C3 de l’épreuve, on court fatigué : partir quand même à l’allure du projet, pas plus vite. Pouls à l’arrivée : 180 et plus.','Au sifflet : arrêt sur place jusqu’à la lecture du coach.'],
   reus:'Zone 4 ou zone 3.',moins:'Zones à ± 10 m.',plus:'Projet + 5 m.'};
